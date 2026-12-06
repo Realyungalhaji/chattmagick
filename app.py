@@ -22,7 +22,7 @@ def BASE(title, content, show_nav=True):
     .nav a{{color:#555;text-decoration:none;font-size:12px;text-align:center}}
     .nav .plus{{background:#1877f2;color:white;width:50px;height:50px;border-radius:50%;font-size:28px;line-height:50px;margin-top:-25px;box-shadow:0 2px 8px rgba(0,0,0,.2)}}
     </style></head><body>
-    <div class='header'>Flixx</div>
+    <div class='header'>ChattMagick</div>
     <div class='container'>{content}</div>
     {nav}
     </body></html>"""
@@ -30,7 +30,7 @@ def BASE(title, content, show_nav=True):
 @app.route('/')
 def index():
     if 'user_id' in session: return redirect('/feed')
-    content = "<div class='card'><h2>Welcome to Flixx</h2><p>Connect with friends</p><br><a href='/register' class='btn'>Create Account</a><br><br><a href='/login' class='btn'>Login</a></div>"
+    content = "<div class='card'><h2>Welcome to ChattMagick</h2><p>Connect with friends</p><br><a href='/register' class='btn'>Create Account</a><br><br><a href='/login' class='btn'>Login</a></div>"
     return BASE('Welcome', content, show_nav=False)
 
 @app.route('/register', methods=['GET','POST'])
@@ -62,7 +62,7 @@ def login():
 @app.route('/feed')
 def feed():
     if 'user_id' not in session: return redirect('/login')
-    content = "<div class='card'><textarea placeholder=\"What's on your mind?\"></textarea><button>Post</button></div><div class='card'><b>YuNg Alhaji</b><p>Welcome to Flixx feed!</p></div>"
+    content = "<div class='card'><textarea placeholder=\"What's on your mind?\"></textarea><button>Post</button></div><div class='card'><b>YuNg Alhaji</b><p>Welcome to ChattMagick feed!</p></div>"
     return BASE('Home', content)
 
 @app.route('/friends')
