@@ -10,7 +10,7 @@ def db():
     return con
 
 def BASE(title, content, show_nav=True):
-    nav = "" if not show_nav else "<div class='nav'><a href='/feed'>🏠<br>Home</a><a href='/friends'>👥<br>Friends</a><a href='/feed' class='plus'>＋</a><a href='/inbox'>💬<br>Inbox</a><a href='/profile'>👤<br>Profile</a></div>"
+    nav = "" if not show_nav else "<div class='nav'><a href='/feed'>🏠<br>Home</a><a href='/friends'>👥<br>Friends</a><a href='/feed' class='plus'>＋</a><a href='/inbox'>💬<br>Chats</a><a href='/profile'>👤<br>Profile</a></div>"
     return f"""<html><head><title>{title}</title><meta name='viewport' content='width=device-width,initial-scale=1'><style>
     body{{font-family:Arial;margin:0;background:#f0f2f5;padding-bottom:80px}}
     .header{{background:#1877f2;color:white;padding:15px;text-align:center;font-size:24px;font-weight:bold}}
@@ -73,7 +73,7 @@ def friends():
 @app.route('/inbox')
 def inbox():
     if 'user_id' not in session: return redirect('/login')
-    return BASE('Inbox', "<div class='card'><h2>Inbox</h2><p>No messages yet.</p></div>")
+    return BASE('Chats', "<div class='card'><h2>Chats</h2><p>No messages yet.</p></div>")
 
 @app.route('/profile')
 def profile():
