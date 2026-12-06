@@ -29,7 +29,7 @@ def close(e):
 @app.route('/')
 def index():
     if 'user' in session: return redirect('/home')
-    return BASE('ChattMagick', "<div style='text-align:center;padding-top:60px'><h1 style='color:#1877F2;font-size:44px'>ChattMagick</h1><p>Connect and chat with friends.</p><br><a href='/register'><button>Create Account</button></a><br><br><a href='/login'><button style='background:#42b883'>Log In</button></a></div>", show_nav=False)
+        return BASE('ChattMagick', "<div style='text-align:center'><h1 style='color:#1877f2'>ChattMagick</h1><p>Connect and chat with friends.</p><br><a href='/register'><button>Create Account</button></a><br><br><a href='/login'><button style='background:#42b883'>Log In</button></a></div>", show_nav=False)
 
 @app.route('/register', methods=['GET','POST'])
 def register():
